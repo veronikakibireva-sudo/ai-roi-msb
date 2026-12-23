@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте — AI·ROI для МСБ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">О проекте</span>
+      <h1>Команда, методика и контакты</h1>
+      <p class="lead">Экзаменационный проект по дисциплине «Информационно-коммуникационные технологии». Тема №8: «Экономическая эффективность внедрения AI в малом бизнесе».</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container grid grid-3">
+      <div class="card"><h3>🎯 Цель</h3><p class="muted">Создать мультимедийный веб-сервис, который помогает предпринимателю оценить экономический эффект AI и принять обоснованное решение о внедрении.</p></div>
+      <div class="card"><h3>📌 Задачи</h3><ul class="muted small" style="padding-left:1.1em;margin:0"><li>собрать и обработать данные о внедрении AI;</li><li>построить модель ROI и окупаемости;</li><li>реализовать калькулятор, AI-агента и чат-бота;</li><li>подготовить AI-контент: изображения, видео, музыку.</li></ul></div>
+      <div class="card"><h3>👥 Целевая аудитория</h3><p class="muted">Владельцы малого бизнеса и ИП Казахстана, а также студенты экономических специальностей.</p></div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <h2>Команда</h2>
+      <div class="grid grid-2" id="team" style="margin-top:16px"></div>
+      <p class="muted" id="supervisor" style="margin-top:16px"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="gap:40px;align-items:start">
+      <div>
+        <h2>Технологии</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>Вёрстка</th><td>HTML5, CSS3 (адаптивная сетка, переменные, анимации)</td></tr>
+              <tr><th>Логика</th><td>JavaScript (ES2020): калькулятор, таблицы, графики на Canvas</td></tr>
+              <tr><th>AI-агент и чат-бот</th><td>Автономный алгоритм на данных + Claude API (Anthropic SDK)</td></tr>
+              <tr><th>Голос аватара</th><td>Web Speech API</td></tr>
+              <tr><th>Медиа</th><td>Python: NumPy (музыка), Pillow + ffmpeg (видео); SVG</td></tr>
+              <tr><th>Документы</th><td>python-docx (отчёт), python-pptx (презентация)</td></tr>
+              <tr><th>Хостинг</th><td>GitHub Pages / Netlify (статический сайт)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Методика</h2>
+        <div class="steps">
+          <div class="step"><h3>Сбор данных</h3><p class="muted small">БНС АСПиР РК, McKinsey, U.S. Chamber of Commerce, рецензируемые эксперименты (Science, QJE, HBS).</p></div>
+          <div class="step"><h3>Преобразование</h3><p class="muted small">Проценты — в доли, цены — в USD в месяц за пользователя, единый формат записей (data/data.js).</p></div>
+          <div class="step"><h3>Модель</h3><p class="muted small">Стоимость часа × сэкономленные часы × монетизация − затраты; кривая освоения 40/70/90/100%.</p></div>
+          <div class="step"><h3>Проверка</h3><p class="muted small">Консервативные доли автоматизации, три сценария, сравнение с опросами МСБ (5–6 ч/нед).</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container grid grid-2" style="gap:40px;align-items:start">
+      <div>
+        <h2>Частые вопросы</h2>
+        <details class="card" style="margin-bottom:10px"><summary><b>Насколько точен калькулятор?</b></summary><p class="muted" style="margin-top:10px">Это модель для оценки порядка величин. Результат зависит от ваших вводных; в расчёт заложены консервативные доли автоматизации и коэффициент монетизации времени.</p></details>
+        <details class="card" style="margin-bottom:10px"><summary><b>Нужен ли API-ключ?</b></summary><p class="muted" style="margin-top:10px">Нет. Чат-бот и AI-агент работают автономно. Ключ Claude API лишь включает режим свободного диалога с языковой моделью.</p></details>
+        <details class="card" style="margin-bottom:10px"><summary><b>Где хранятся мои данные?</b></summary><p class="muted" style="margin-top:10px">Только в вашем браузере (localStorage). Сайт ничего не отправляет на сервер, кроме запросов к Claude API, если вы сами его подключите.</p></details>
+        <details class="card"><summary><b>Это финансовая консультация?</b></summary><p class="muted" style="margin-top:10px">Нет. AI-агент предоставляет справочную информацию и не заменяет консультацию специалиста.</p></details>
+      </div>
+      <div class="card">
+        <h2>Обратная связь</h2>
+        <form id="contactForm">
+          <div class="field"><label for="cName">Имя</label><input id="cName" type="text" required></div>
+          <div class="field"><label for="cMsg">Сообщение</label><textarea id="cMsg" required placeholder="Ваш вопрос или отзыв о проекте"></textarea></div>
+          <button class="btn" type="submit">Отправить по e-mail</button>
+          <p class="small muted" style="margin-top:10px">Форма откроет ваш почтовый клиент с готовым письмом.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <h2>Источники</h2>
+      <ol class="small" id="srcList"></ol>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/common.js"></script>
+<script>
+const roles = SITE.roles;
+document.getElementById("supervisor").textContent = "Руководитель проекта: " + SITE.supervisor;
+document.getElementById("team").innerHTML = SITE.authors.map((a, i) => `<div class="card" style="display:flex;gap:16px;align-items:center"><div style="width:64px;height:64px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-weight:800;color:var(--accent-2);font-size:1.3rem">${a.split(" ").map(w => w[0]).join("")}</div><div><b>${a}</b><br><span class="muted small">${roles[i] || "Участник проекта"}</span><br><span class="small">${SITE.program}, 1 курс</span><br><a class="small" href="mailto:${SITE.emails[i]}">${SITE.emails[i]}</a></div></div>`).join("");
+document.getElementById("srcList").innerHTML = DATA.sources.map(s => `<li>${s.replace(/(https?:\/\/\S+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</li>`).join("");
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const subj = encodeURIComponent("Вопрос по проекту AI·ROI для МСБ"), body = encodeURIComponent(`${document.getElementById("cMsg").value}\n\n— ${document.getElementById("cName").value}`);
+  location.href = `mailto:${SITE.emails.join(",")}?subject=${subj}&body=${body}`;
+});
+</script>
+</body>
+</html>

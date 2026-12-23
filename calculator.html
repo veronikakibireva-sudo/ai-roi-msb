@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор ROI — AI·ROI для МСБ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Интерактивный инструмент</span>
+      <h1>Калькулятор окупаемости AI</h1>
+      <p class="lead">Заполните параметры, и расчёт обновится мгновенно. Для быстрого старта выберите готовый пример бизнеса.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px" id="presets">
+        <button class="btn btn--sm btn--ghost" data-preset="coffee">☕ Кофейня</button>
+        <button class="btn btn--sm btn--ghost" data-preset="shop">🛒 Интернет-магазин</button>
+        <button class="btn btn--sm btn--ghost" data-preset="salon">💇 Салон красоты</button>
+        <button class="btn btn--sm btn--ghost" data-preset="acc">📒 Бухгалтерская фирма</button>
+        <button class="btn btn--sm btn--ghost" data-preset="default">↺ По умолчанию</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container calc-layout">
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <h3>1. Параметры бизнеса</h3>
+          <div class="grid grid-2" style="gap:0 16px">
+            <div class="field"><label for="emp">Сотрудников, использующих AI</label><input id="emp" type="number" min="1" max="500" value="5"></div>
+            <div class="field"><label for="salary">Средняя зарплата, ₸/мес</label><input id="salary" type="number" min="50000" step="10000" value="400000"></div>
+            <div class="field"><label for="overhead">Налоги и накладные, %</label><input id="overhead" type="number" min="0" max="100" value="20"><span class="hint">Отчисления работодателя, рабочее место</span></div>
+            <div class="field"><label for="conv">Монетизация времени, %</label><input id="conv" type="number" min="10" max="100" value="70"><span class="hint">Какая часть сэкономленных часов приносит деньги</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <h3>2. Рутинные задачи (на 1 сотрудника)</h3>
+          <p class="small muted">Часы в неделю и доля, которую AI ускоряет. Значения по умолчанию основаны на исследованиях; подробнее — на странице <a href="analysis.html#effect">Аналитика</a>.</p>
+          <div id="tasks"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <h3>3. AI-инструменты</h3>
+          <div class="grid grid-2" style="gap:0 16px">
+            <div class="field"><label for="rate">Курс, ₸ за 1 $</label><input id="rate" type="number" min="100" value="510"></div>
+          </div>
+          <div class="small muted" style="display:grid;grid-template-columns:24px 1fr 70px;gap:10px"><span></span><span>Инструмент · цена</span><span>Лицензий</span></div>
+          <div id="tools"></div>
+        </div>
+
+        <div class="card">
+          <h3>4. Разовые затраты на внедрение</h3>
+          <div class="grid grid-2" style="gap:0 16px">
+            <div class="field"><label for="setup">Настройка и интеграция, ₸</label><input id="setup" type="number" min="0" step="10000" value="150000"></div>
+            <div class="field"><label for="train">Обучение, часов на сотрудника</label><input id="train" type="number" min="0" value="8"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="results">
+        <div class="card">
+          <h3>Результат</h3>
+          <div class="kpi">
+            <div class="good"><b id="kHours">—</b><span>часов экономии в месяц</span></div>
+            <div class="good"><b id="kValue">—</b><span>выгода в месяц (полный эффект)</span></div>
+            <div id="kRoiBox"><b id="kRoi">—</b><span>ROI за 12 месяцев</span></div>
+            <div id="kPayBox"><b id="kPay">—</b><span>срок окупаемости</span></div>
+          </div>
+          <h3 style="font-size:1rem">Накопленный денежный поток, ₸</h3>
+          <canvas id="chFlow" class="chart" style="height:240px"></canvas>
+          <p class="small muted" id="summary" style="margin-top:10px"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <h2>Сценарии и помесячный расчёт</h2>
+      <p class="muted">Обе таблицы пересчитываются при изменении параметров. Таблицы можно сортировать: кликните по заголовку.</p>
+      <div class="grid grid-2" style="align-items:start">
+        <div class="table-wrap">
+          <table id="scTable"><thead><tr><th data-sort="name">Сценарий</th><th data-sort="hours">Часов/мес</th><th data-sort="value">Выгода/мес, ₸</th><th data-sort="roi">ROI 12 мес</th><th data-sort="pay">Окупаемость</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="table-wrap" style="max-height:420px">
+          <table id="mTable"><thead><tr><th data-sort="m">Месяц</th><th data-sort="ramp">Освоение</th><th data-sort="benefit">Выгода, ₸</th><th data-sort="cost">Затраты, ₸</th><th data-sort="cum">Накоплено, ₸</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI-агент -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start">
+        <div>
+          <span class="eyebrow">AI-агент</span>
+          <h2>Персональный план внедрения</h2>
+          <p class="muted">Агент анализирует ваш расчёт: ранжирует задачи по денежному эффекту, подбирает самые выгодные инструменты из каталога, проверяет окупаемость и пишет пошаговый план с KPI и рисками.</p>
+          <p class="small muted" id="agentMode"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="agentRun">🤖 Сгенерировать план</button>
+            <button class="btn btn--ghost" id="agentCopy">Копировать</button>
+            <button class="btn btn--ghost" id="agentSave">Скачать .txt</button>
+          </div>
+          <p class="small muted" style="margin-top:14px">Подключить Claude API можно в настройках чат-бота (⚙ в окне чата). Без ключа агент работает на данных проекта.</p>
+        </div>
+        <div class="agent-out" id="agentOut" aria-live="polite">Нажмите «Сгенерировать план», и агент подготовит рекомендации для вашего бизнеса.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#F7F8F6"/>
+<g stroke="#E3E8E5" stroke-width="2"><line x1="90" y1="480" x2="730" y2="480"/><line x1="90" y1="380" x2="730" y2="380"/><line x1="90" y1="280" x2="730" y2="280"/><line x1="90" y1="180" x2="730" y2="180"/></g>
+<g fill="#A7E3C9"><rect x="120" y="420" width="60" height="60" rx="8"/><rect x="220" y="390" width="60" height="90" rx="8"/><rect x="320" y="340" width="60" height="140" rx="8"/></g>
+<g fill="#0E9F6E"><rect x="420" y="280" width="60" height="200" rx="8"/><rect x="520" y="210" width="60" height="270" rx="8"/><rect x="620" y="130" width="60" height="350" rx="8"/></g>
+<path d="M110 500 C250 470 330 420 430 330 S600 160 700 100" fill="none" stroke="#16201C" stroke-width="8" stroke-linecap="round"/>
+<path d="M680 80 L720 95 L690 125 Z" fill="#16201C"/>
+<g stroke="#0E9F6E" stroke-width="2" opacity=".6"><line x1="170" y1="130" x2="260" y2="90"/><line x1="260" y1="90" x2="330" y2="150"/><line x1="170" y1="130" x2="330" y2="150"/><line x1="330" y1="150" x2="410" y2="100"/><line x1="260" y1="90" x2="410" y2="100"/><line x1="170" y1="130" x2="220" y2="200"/><line x1="220" y1="200" x2="330" y2="150"/></g>
+<g fill="#0E9F6E"><circle cx="170" cy="130" r="9"/><circle cx="260" cy="90" r="11"/><circle cx="330" cy="150" r="9"/><circle cx="410" cy="100" r="8"/><circle cx="220" cy="200" r="7"/></g>
+<text x="90" y="540" font-family="Arial,sans-serif" font-size="22" fill="#7C8A84">месяц 1 → месяц 12</text>
+<rect x="520" y="500" width="210" height="60" rx="30" fill="#16201C"/><text x="625" y="539" font-family="Arial,sans-serif" font-size="26" font-weight="800" fill="#4ADE9C" text-anchor="middle">ROI ↑</text>
+</svg>

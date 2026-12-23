@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#F7F8F6"/>
+<defs><g id="gear"><path d="M-14 -70h28l5 18a54 54 0 0 1 14 6l17-9 20 20-9 17a54 54 0 0 1 6 14l18 5v28l-18 5a54 54 0 0 1-6 14l9 17-20 20-17-9a54 54 0 0 1-14 6l-5 18h-28l-5-18a54 54 0 0 1-14-6l-17 9-20-20 9-17a54 54 0 0 1-6-14l-18-5v-28l18-5a54 54 0 0 1 6-14l-9-17 20-20 17 9a54 54 0 0 1 14-6z"/></g></defs>
+<use href="#gear" transform="translate(330 300) scale(1.5)" fill="#16201C"/><circle cx="330" cy="300" r="40" fill="#F7F8F6"/><circle cx="330" cy="300" r="18" fill="#4ADE9C"/>
+<use href="#gear" transform="translate(495 215) rotate(20)" fill="#0E9F6E"/><circle cx="495" cy="215" r="24" fill="#F7F8F6"/>
+<use href="#gear" transform="translate(470 420) rotate(8) scale(.8)" fill="#7FCFAE"/><circle cx="470" cy="420" r="18" fill="#F7F8F6"/>
+<g fill="none" stroke="#0E9F6E" stroke-width="4" stroke-dasharray="10 8"><path d="M200 140 C260 160 270 200 290 230"/><path d="M200 460 C250 450 270 410 290 380"/><path d="M570 190 C620 170 640 150 660 140"/><path d="M540 440 C600 460 630 470 660 470"/></g>
+<g><rect x="90" y="90" width="110" height="130" rx="10" fill="#fff" stroke="#16201C" stroke-width="4"/><g stroke="#B7C4BE" stroke-width="6" stroke-linecap="round"><line x1="110" y1="125" x2="180" y2="125"/><line x1="110" y1="150" x2="180" y2="150"/><line x1="110" y1="175" x2="155" y2="175"/></g></g>
+<g><rect x="90" y="400" width="120" height="110" rx="10" fill="#fff" stroke="#16201C" stroke-width="4"/><g stroke="#16201C" stroke-width="2"><line x1="90" y1="430" x2="210" y2="430"/><line x1="90" y1="460" x2="210" y2="460"/><line x1="90" y1="490" x2="210" y2="490"/><line x1="130" y1="400" x2="130" y2="510"/><line x1="170" y1="400" x2="170" y2="510"/></g><rect x="131" y="431" width="38" height="28" fill="#A7E3C9"/></g>
+<g><rect x="650" y="95" width="110" height="80" rx="10" fill="#fff" stroke="#16201C" stroke-width="4"/><path d="M650 100 L705 145 L760 100" fill="none" stroke="#16201C" stroke-width="4"/></g>
+<g><rect x="650" y="420" width="110" height="100" rx="10" fill="#16201C"/><text x="705" y="482" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#4ADE9C" text-anchor="middle">₸</text></g>
+<text x="400" y="575" font-family="Arial,sans-serif" font-size="20" fill="#4A5852" text-anchor="middle">Документы → AI → отчёты, письма, деньги</text>
+</svg>

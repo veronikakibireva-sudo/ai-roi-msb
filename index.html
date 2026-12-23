@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI·ROI для МСБ — окупится ли AI в вашем бизнесе</title>
+  <meta name="description" content="Интерактивный калькулятор экономической эффективности внедрения искусственного интеллекта в малом бизнесе Казахстана.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <!-- 1. Hero section -->
+  <section class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <span class="eyebrow">Тема №8 · Экономика и цифровая трансформация</span>
+      <h1>Окупится ли <span>AI</span><br>в вашем малом бизнесе?</h1>
+      <p class="lead">Считаем на реальных данных, сколько часов и тенге экономит искусственный интеллект, сколько стоит внедрение и через сколько месяцев оно окупится.</p>
+      <div class="hero-actions">
+        <a class="btn" href="calculator.html">Рассчитать ROI →</a>
+        <a class="btn btn--ghost" href="analysis.html">Смотреть аналитику</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">🧮 Калькулятор окупаемости</span>
+        <span class="badge">🤖 AI-агент и чат-бот</span>
+        <span class="badge">📊 Данные БНС РК и исследований</span>
+        <span class="badge">🎵 AI-музыка</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ключевые цифры -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Ключевые цифры</span>
+      <h2>Разрыв, который стоит денег</h2>
+      <p class="lead">Малый бизнес в мире быстро внедряет AI, а казахстанские компании только начинают. Этот разрыв — и риск, и возможность.</p>
+      <div class="grid grid-4" style="margin-top:28px">
+        <div class="card reveal"><div class="stat" data-count="3.4" data-suffix="%" data-dec="1">0</div><div class="stat-label">предприятий РК используют ИИ</div><div class="src">БНС АСПиР РК, 2025</div></div>
+        <div class="card reveal"><div class="stat" data-count="58" data-suffix="%">0</div><div class="stat-label">малых бизнесов США используют генеративный AI</div><div class="src">U.S. Chamber of Commerce, 2025</div></div>
+        <div class="card reveal"><div class="stat" data-count="40" data-prefix="−" data-suffix="%">0</div><div class="stat-label">времени на письменные задачи с ChatGPT</div><div class="src">Noy &amp; Zhang, Science, 2023</div></div>
+        <div class="card reveal"><div class="stat" data-count="2" data-suffix=" млн">0</div><div class="stat-label">действующих субъектов МСП в Казахстане</div><div class="src">БНС АСПиР РК, 01.01.2024</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как это работает -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container grid grid-2" style="align-items:center;gap:48px">
+      <div>
+        <span class="eyebrow">Как это работает</span>
+        <h2>Три шага до решения</h2>
+        <div class="steps" style="margin-top:20px">
+          <div class="step"><h3>Опишите бизнес</h3><p class="muted">Число сотрудников, зарплаты и сколько часов в неделю уходит на рутину: переписку, тексты, таблицы, документы.</p></div>
+          <div class="step"><h3>Выберите AI-инструменты</h3><p class="muted">Каталог с ценами: ассистенты, дизайн, чат-боты, автоматизация. Стоимость считается в тенге.</p></div>
+          <div class="step"><h3>Получите расчёт и план</h3><p class="muted">ROI, срок окупаемости, график денежного потока на 12 месяцев и персональный план внедрения от AI-агента.</p></div>
+        </div>
+        <a class="btn" href="calculator.html" style="margin-top:12px">Начать расчёт</a>
+      </div>
+      <!-- 6. Видеоролик -->
+      <div class="reveal">
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="assets/video/poster.jpg">
+            <source src="assets/video/explainer.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+        </div>
+        <p class="small muted" style="margin-top:10px">Видеоролик «Как AI окупается в малом бизнесе» — анимированная инфографика, созданная AI-скриптом (Python + ffmpeg).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Навигация по разделам -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Разделы сайта</span>
+      <h2>Что внутри</h2>
+      <div class="grid grid-4" style="margin-top:24px">
+        <a class="card reveal" href="analysis.html" style="color:inherit"><h3>📊 Аналитика</h3><p class="muted small">Анализ, графики и динамическая таблица исследований эффекта AI.</p></a>
+        <a class="card reveal" href="calculator.html" style="color:inherit"><h3>🧮 Калькулятор</h3><p class="muted small">ROI, окупаемость, сценарии и AI-агент с планом внедрения.</p></a>
+        <a class="card reveal" href="gallery.html" style="color:inherit"><h3>🎨 AI-студия</h3><p class="muted small">AI-иллюстрации, AI-аватар и AI-музыка: как они создавались.</p></a>
+        <a class="card reveal" href="about.html" style="color:inherit"><h3>👥 О проекте</h3><p class="muted small">Команда, методика, технологии, источники и контакты.</p></a>
+      </div>
+      <div class="callout" style="margin-top:32px">💬 Есть вопрос? Справа внизу живёт AI-консультант <b>Айдана</b>. <button class="btn btn--sm" data-open-chat style="margin-left:8px">Открыть чат</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/common.js"></script>
+<script>
+// Анимированный hero: сеть «нейронов», которая складывается в растущую кривую ROI
+(function () {
+  const cv = document.getElementById("heroCanvas"), ctx = cv.getContext("2d");
+  let W, H, pts = [], dpr = window.devicePixelRatio || 1;
+  function resize() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = Array.from({ length: Math.round(W / 22) }, (_, i) => {
+      const x = W * .45 + (W * .55) * Math.random();
+      return { x, y: H * Math.random(), vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, tx: x, ty: H * .9 - (H * .7) * Math.pow((x - W * .45) / (W * .55), 1.6) };
+    });
+  }
+  let t = 0;
+  function frame() {
+    t += 0.004; const pull = (Math.sin(t) + 1) / 2; // 0..1 — сеть то хаотична, то выстраивается в кривую роста
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < W * .4 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      p.dx = p.x + (p.tx - p.x) * pull; p.dy = p.y + (p.ty - p.y) * pull;
+    });
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.dx - b.dx, a.dy - b.dy);
+      if (d < 120) { ctx.strokeStyle = `rgba(14,159,110,${(1 - d / 120) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.dx, a.dy); ctx.lineTo(b.dx, b.dy); ctx.stroke(); }
+    }
+    pts.forEach(p => { ctx.beginPath(); ctx.arc(p.dx, p.dy, 2.6, 0, 7); ctx.fillStyle = "#0E9F6E"; ctx.fill(); });
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize", resize); resize();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) frame();
+})();
+// Счётчики
+document.querySelectorAll("[data-count]").forEach(el => {
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1200), v = end * (1 - Math.pow(1 - p, 3));
+      el.textContent = (el.dataset.prefix || "") + v.toFixed(dec).replace(".", ",") + (el.dataset.suffix || ""); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  io.observe(el);
+});
+</script>
+</body>
+</html>

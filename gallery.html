@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-студия — AI·ROI для МСБ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">AI-студия</span>
+      <h1>Контент, созданный искусственным интеллектом</h1>
+      <p class="lead">Здесь собрано всё мультимедийное наполнение проекта: иллюстрации, видеоролик, AI-аватар и фоновая музыка. Для каждого элемента описано, как именно он создавался.</p>
+    </div>
+  </section>
+
+  <!-- 2. AI-изображения -->
+  <section class="section--tight">
+    <div class="container">
+      <h2>AI-иллюстрации</h2>
+      <p class="muted">Векторные иллюстрации сгенерировал AI (Claude) по текстовым промптам. Нажмите на изображение, чтобы увидеть промпт.</p>
+      <div class="gallery" id="gallery" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <!-- 6. Видео + AI-аватар -->
+  <section class="section">
+    <div class="container grid grid-2" style="gap:40px;align-items:center">
+      <div>
+        <h2>Видеоролик</h2>
+        <div class="video-wrap"><video controls preload="metadata" poster="assets/video/poster.jpg"><source src="assets/video/explainer.mp4" type="video/mp4"></video></div>
+        <p class="small muted" style="margin-top:10px">Анимированная инфографика «Как AI окупается в малом бизнесе». Сценарий и код рендера кадров (Python, Pillow) написаны с помощью AI, сборка в MP4 — через ffmpeg, звуковая дорожка — AI-трек проекта.</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div id="bigAvatar" style="width:180px;margin:0 auto"></div>
+        <h3 style="margin-top:12px">AI-аватар «Айдана»</h3>
+        <p class="muted small">Анимированный SVG-персонаж: моргает, «дышит» и шевелит ртом, когда отвечает. Умеет озвучивать ответы голосом (Web Speech API, кнопка 🔇/🔊 в чате).</p>
+        <button class="btn" data-open-chat>Поговорить с Айданой</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AI-музыка -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="card grid grid-2" style="gap:32px;align-items:center">
+        <div>
+          <span class="eyebrow">AI-музыка</span>
+          <h2>Фоновый трек «Steppe Lo-Fi»</h2>
+          <p class="muted">Трек создан генеративным алгоритмом: AI написал программу композиции (гармония Am–F–C–G, 80 BPM, синтез электропиано, баса, пэда и ударных), а программа синтезировала аудио. Трек играет фоном на всех страницах. Управлять им можно плеером в шапке сайта, громкость и позиция сохраняются при переходах.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="musicToggle">▶ Включить / пауза</button>
+          </div>
+        </div>
+        <canvas id="viz" style="width:100%;height:180px;border-radius:12px;background:#0F1714"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Процесс -->
+  <section class="section">
+    <div class="container">
+      <h2>Какие AI-инструменты использовались</h2>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th>Компонент</th><th>Инструмент</th><th>Как применялся</th></tr></thead>
+          <tbody>
+            <tr><td>Код сайта</td><td>Claude (Anthropic)</td><td>Генерация HTML, CSS и JavaScript по нашему техническому заданию, отладка</td></tr>
+            <tr><td>Иллюстрации</td><td>Claude</td><td>Векторные SVG-иллюстрации по промптам</td></tr>
+            <tr><td>Видео</td><td>Claude + Python + ffmpeg</td><td>Сценарий, генерация кадров инфографики, сборка ролика</td></tr>
+            <tr><td>Музыка</td><td>Claude + Python (NumPy)</td><td>Алгоритмическая композиция и синтез звука</td></tr>
+            <tr><td>AI-агент</td><td>Автономный алгоритм / Claude API</td><td>План внедрения по данным калькулятора</td></tr>
+            <tr><td>Чат-бот</td><td>База знаний + Claude API</td><td>Ответы на вопросы пользователей, озвучивание</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="close" aria-label="Закрыть">✕</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/common.js"></script>
+<script>
+const ART = [
+  { f: "ai-shop.svg", t: "Малый бизнес и AI", p: "Minimalist flat vector illustration: a small Kazakh street shop with a glowing AI assistant icon above the door, emerald and graphite palette, soft shadows" },
+  { f: "time-saved.svg", t: "Сэкономленное время", p: "Flat vector: an hourglass whose sand turns into coins, clock arcs around it, emerald accent, minimal background" },
+  { f: "roi-growth.svg", t: "Рост ROI", p: "Flat vector infographic: ascending bar chart with a smooth growth curve and a neural-network constellation, emerald on light background" },
+  { f: "chatbot.svg", t: "AI-консультант клиентов", p: "Flat vector: smartphone with a messenger chat between a customer and a friendly robot assistant, speech bubbles, emerald palette" },
+  { f: "automation.svg", t: "Автоматизация процессов", p: "Flat vector: interlocking gears connected by data lines to documents, spreadsheet and envelope icons, graphite and emerald" },
+  { f: "almaty.svg", t: "Цифровой Алматы", p: "Flat vector skyline of Almaty with mountains at dusk, a data network connecting buildings, emerald glow, minimal style" }
+];
+document.getElementById("gallery").innerHTML = ART.map((a, i) => `<figure class="g-item reveal in" data-i="${i}" tabindex="0"><img src="assets/img/${a.f}" alt="${a.t}" loading="lazy"><figcaption><b>${a.t}</b><span class="small muted">Сгенерировано AI · SVG</span></figcaption></figure>`).join("");
+const lb = document.getElementById("lightbox");
+document.querySelectorAll(".g-item").forEach(el => {
+  const open = () => { const a = ART[el.dataset.i]; document.getElementById("lbImg").src = "assets/img/" + a.f; document.getElementById("lbImg").alt = a.t; document.getElementById("lbCap").innerHTML = `<b>${a.t}</b><br>Промпт: <code>${a.p}</code>`; lb.classList.add("open"); };
+  el.addEventListener("click", open); el.addEventListener("keydown", e => e.key === "Enter" && open());
+});
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("close")) lb.classList.remove("open"); });
+addEventListener("keydown", e => e.key === "Escape" && lb.classList.remove("open"));
+document.getElementById("bigAvatar").innerHTML = avatarSVG(180);
+
+// Визуализатор AI-музыки
+const audio = window.SiteAudio;
+document.getElementById("musicToggle").addEventListener("click", () => document.getElementById("playBtn").click());
+const cv = document.getElementById("viz"), ctx = cv.getContext("2d");
+let analyser, data;
+function initAnalyser() {
+  if (analyser || !location.protocol.startsWith("http")) return; // при открытии с диска (file://) браузер заглушил бы звук
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ac.createMediaElementSource(audio); analyser = ac.createAnalyser(); analyser.fftSize = 128;
+    src.connect(analyser); analyser.connect(ac.destination); data = new Uint8Array(analyser.frequencyBinCount);
+  } catch (e) { analyser = null; }
+}
+audio.addEventListener("play", initAnalyser);
+if (!audio.paused) initAnalyser();
+function draw() {
+  const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  const n = 48, bw = w / n;
+  if (analyser && !audio.paused) analyser.getByteFrequencyData(data);
+  for (let i = 0; i < n; i++) {
+    const v = analyser && !audio.paused ? data[Math.floor(i * data.length / n)] / 255 : 0.06 + 0.04 * Math.sin(performance.now() / 600 + i / 3);
+    const bh = Math.max(3, v * h * .9);
+    ctx.fillStyle = `rgba(74,222,156,${.35 + v * .65})`;
+    ctx.fillRect(i * bw + 2, h - bh, bw - 4, bh);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

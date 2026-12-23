@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналитика — AI·ROI для МСБ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Аналитика</span>
+      <h1>AI в малом бизнесе: анализ, данные, выводы</h1>
+      <p class="lead">Что говорят статистика Казахстана, мировые опросы и научные эксперименты об экономическом эффекте искусственного интеллекта.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container article-layout">
+      <aside class="toc" aria-label="Содержание">
+        <b class="small muted">СОДЕРЖАНИЕ</b>
+        <a href="#context">1. Контекст: МСБ Казахстана</a>
+        <a href="#adoption">2. Уровень внедрения AI</a>
+        <a href="#effect">3. Где AI экономит время</a>
+        <a href="#model">4. Экономическая модель</a>
+        <a href="#tools">5. Каталог инструментов</a>
+        <a href="#risks">6. Барьеры и риски</a>
+        <a href="#conclusions">7. Выводы</a>
+        <a href="#sources">Источники</a>
+      </aside>
+
+      <article class="prose" style="max-width:none">
+        <!-- 3. Аналитический текст -->
+        <h2 id="context">1. Контекст: малый и средний бизнес Казахстана</h2>
+        <p>По данным Бюро национальной статистики, на 1 января 2024 года в Казахстане было <b>2 002,2 тыс.</b> действующих субъектов МСП, а к 1 октября 2024 года — уже <b>2 051,5 тыс.</b> В МСП занято около <b>4,3 млн</b> человек. Почти 70% субъектов — индивидуальные предприниматели. Это компании из 1–10 человек: у них нет отдельного IT-отдела, а владелец сам отвечает и за продажи, и за маркетинг, и за документы.</p>
+        <p>Поэтому малому бизнесу важна каждая сэкономленная минута рабочего времени, и генеративный AI может дать здесь больше, чем крупным корпорациям. Ему не нужна дорогая интеграция: достаточно подписки за 15–30 $ в месяц.</p>
+        <div class="grid grid-2" style="margin:24px 0">
+          <div class="card"><h3>Структура действующих субъектов МСП, 2024</h3><canvas id="chStructure" class="chart" style="height:220px"></canvas><div class="chart-legend" id="lgStructure"></div><div class="src">Источник: БНС АСПиР РК</div></div>
+          <div class="card"><h3>Цифровые технологии на предприятиях РК</h3><canvas id="chDigital" class="chart" style="height:220px"></canvas><div class="src">Источник: БНС АСПиР РК (обследование ИКТ), inbusiness.kz, kapital.kz</div></div>
+        </div>
+
+        <h2 id="adoption">2. Уровень внедрения AI: мир и Казахстан</h2>
+        <p>Мировой бизнес уже прошёл этап экспериментов. По опросу McKinsey (2025, 1 993 респондента), <b>88%</b> организаций регулярно используют AI хотя бы в одной функции. Генеративный AI в малом бизнесе США распространяется ещё быстрее: <b>23% → 40% → 58%</b> за 2023–2025 годы (U.S. Chamber of Commerce).</p>
+        <p>В Казахстане, по первым официальным данным БНС за 2025 год, ИИ применяют лишь <b>3,4%</b> предприятий (≈5,1 тыс. из 152,2 тыс., сдавших отчёт по ИКТ). Больше трети из них — компании торговли. Почти три четверти сосредоточены в Алматы и Астане.</p>
+        <div class="callout"><b>Важно о сопоставимости.</b> Источники измеряют разное: БНС — использование ИИ-технологий предприятиями, опросы США — использование генеративного AI владельцами и сотрудниками. Прямое сравнение показывает порядок разрыва, а не точную разницу.</div>
+        <div class="grid grid-2" style="margin:24px 0">
+          <div class="card"><h3>Доля использующих AI</h3><canvas id="chCompare" class="chart" style="height:220px"></canvas></div>
+          <div class="card"><h3>Малый бизнес США: генеративный AI</h3><canvas id="chUS" class="chart" style="height:220px"></canvas><div class="src">Источник: U.S. Chamber of Commerce</div></div>
+        </div>
+
+        <h2 id="effect">3. Где AI реально экономит время</h2>
+        <p>Самые надёжные данные об эффекте дают контролируемые эксперименты, где одна группа работает с AI, а другая — без него. Таблицу ниже можно сортировать по любому столбцу (клик по заголовку), фильтровать по типу исследования и искать по ключевым словам.</p>
+
+        <!-- 5. Динамическая таблица -->
+        <div class="table-tools">
+          <input type="text" id="rSearch" placeholder="Поиск: «поддержка», «программ»…" aria-label="Поиск по таблице">
+          <select id="rType" aria-label="Тип исследования"><option value="">Все типы</option></select>
+          <span class="muted small" id="rCount" style="align-self:center"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="rTable">
+            <thead><tr>
+              <th data-sort="source">Источник</th><th data-sort="year">Год</th><th data-sort="type">Тип</th>
+              <th data-sort="sample">Выборка</th><th data-sort="area">Сфера</th><th data-sort="metric">Показатель</th>
+              <th data-sort="effect">Эффект</th><th>Комментарий</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:8px">Эффект: «−» — сокращение времени, «+» — рост результата или доли.</p>
+
+        <p>Общий вывод: AI даёт наибольший эффект на <b>текстовых, коммуникационных и аналитических задачах</b>, то есть именно там, где малый бизнес тратит много рабочего времени. Эффект сильнее у менее опытных сотрудников (+34% в поддержке клиентов), а это ещё один аргумент для МСБ с небольшим штатом.</p>
+
+        <h2 id="model">4. Экономическая модель калькулятора</h2>
+        <p>Калькулятор переводит выводы исследований в деньги по прозрачной формуле:</p>
+        <ul>
+          <li><b>Стоимость часа</b> = зарплата × (1 + налоги и накладные) / 168 рабочих часов в месяце.</li>
+          <li><b>Сэкономленные часы</b> = Σ (часы на задачу × доля автоматизации) × сотрудники × 4,33 недели.</li>
+          <li><b>Выгода</b> = часы × стоимость часа × коэффициент монетизации (по умолчанию 70%, потому что не каждый освобождённый час становится деньгами).</li>
+          <li><b>Затраты</b> = подписки (USD × курс) + разовые: настройка и обучение команды.</li>
+          <li><b>Кривая освоения</b>: в 1-й месяц команда получает 40% эффекта, во 2-й — 70%, в 3-й — 90%, с 4-го — 100%.</li>
+          <li><b>ROI</b> = (выгода − затраты) / затраты; <b>окупаемость</b> — месяц, когда накопленный поток ≥ 0.</li>
+        </ul>
+        <p>Доли автоматизации по умолчанию (20–40%) специально взяты <b>ниже</b> результатов экспериментов (40–56%). В реальном бизнесе нет идеальных условий, поэтому оценка получается консервативной.</p>
+        <a class="btn" href="calculator.html">Открыть калькулятор →</a>
+
+        <h2 id="tools">5. Каталог AI-инструментов для МСБ</h2>
+        <p>Ориентировочные публичные цены 2025–2026 гг. за одного пользователя в месяц. Перед покупкой сверьте цену на сайте поставщика.</p>
+        <div class="table-tools">
+          <select id="tCat" aria-label="Категория"><option value="">Все категории</option></select>
+          <label class="small" style="align-self:center"><input type="checkbox" id="tFree"> только с бесплатным тарифом</label>
+        </div>
+        <div class="table-wrap">
+          <table id="tTable">
+            <thead><tr><th data-sort="name">Инструмент</th><th data-sort="vendor">Компания</th><th data-sort="cat">Категория</th><th data-sort="price">Цена, $/мес</th><th data-sort="kzt">≈ ₸/мес</th><th>Задачи</th><th data-sort="free">Free-тариф</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2 id="risks">6. Барьеры и риски внедрения</h2>
+        <ul>
+          <li><b>Навыки.</b> Главная статья затрат — не подписка, а время на обучение. Без него инструмент покупают, но не используют.</li>
+          <li><b>Качество.</b> Модели ошибаются («галлюцинируют»), поэтому за человеком остаётся финальная проверка. В эксперименте Dell'Acqua et al. на задачах «за границей возможностей» AI ухудшал результат.</li>
+          <li><b>Данные.</b> Персональные данные клиентов нельзя бездумно загружать во внешние сервисы. Это регулирует Закон РК «О персональных данных и их защите».</li>
+          <li><b>Язык.</b> Качество работы на казахском языке у части сервисов ниже, чем на русском и английском.</li>
+          <li><b>Иллюзия экономии.</b> Освобождённое время нужно перенаправить на продажи и сервис, иначе денег оно не принесёт.</li>
+        </ul>
+
+        <h2 id="conclusions">7. Выводы</h2>
+        <div class="callout">
+          <ol style="margin:0;padding-left:1.2em">
+            <li>Внедрение AI в казахстанском бизнесе находится на ранней стадии (3,4%). У первых компаний есть шанс получить преимущество.</li>
+            <li>Научные эксперименты подтверждают рост производительности на 14–56% в текстовых, коммуникационных, аналитических и IT-задачах.</li>
+            <li>Для типичного малого бизнеса из 5 человек консервативная модель даёт около 6 часов экономии в неделю на сотрудника и окупаемость за 2–3 месяца.</li>
+            <li>Ключевые факторы успеха: пилот на 2–3 задачах, обучение команды, правила работы с данными и контроль метрик.</li>
+          </ol>
+        </div>
+
+        <h2 id="sources">Источники</h2>
+        <ol class="small" id="srcList"></ol>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tables.js"></script>
+<script>
+const pct = v => (v * 100).toFixed(v < .1 ? 1 : 0).replace(".", ",") + "%";
+const K = DATA.kz;
+function drawCharts() {
+  Charts.donut(document.getElementById("chStructure"), K.smeStructure, { format: pct });
+  document.getElementById("lgStructure").innerHTML = K.smeStructure.map((d, i) => `<span><i style="background:${Charts.colors.palette[i]}"></i>${d.label} — ${pct(d.value)}</span>`).join("");
+  Charts.hbar(document.getElementById("chDigital"), [
+    { label: "Облачные вычисления, 2024", value: K.cloud2024 },
+    { label: "Искусственный интеллект, 2025", value: K.aiShare2025, color: "#0E9F6E" },
+    { label: "Большие данные, 2025", value: K.bigData2025, color: "#16201C" }
+  ], { format: pct, max: .15 });
+  Charts.hbar(document.getElementById("chCompare"), DATA.adoptionCompare, { format: pct, max: 1 });
+  Charts.bars(document.getElementById("chUS"), DATA.adoptionUS.map(d => d.year), [{ name: "Доля", values: DATA.adoptionUS.map(d => d.value * 100) }], { format: v => Math.round(v) + "%" });
+}
+drawCharts(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawCharts, 200); });
+
+// Таблица исследований
+const fmtEffect = r => r.effect == null ? r.value : (r.effect > 0 ? "+" : "−") + (Math.abs(r.effect) * 100).toFixed(1).replace(".0", "").replace(".", ",") + "%";
+const tagCls = t => t === "Эксперимент" ? "tag" : t === "Опрос" ? "tag tag--b" : "tag tag--c";
+DynTable(document.getElementById("rTable"), DATA.research, {
+  search: document.getElementById("rSearch"), count: document.getElementById("rCount"),
+  filters: [{ el: document.getElementById("rType"), key: "type" }],
+  sortValue: (r, k) => k === "effect" ? (r.effect == null ? -9 : Math.abs(r.effect)) : r[k],
+  row: r => `<td><b>${r.source}</b><br><span class="muted small">${r.ref}</span></td><td class="num">${r.year}</td><td><span class="${tagCls(r.type)}">${r.type}</span></td>
+    <td class="num">${r.sample ? r.sample.toLocaleString("ru-RU") : "н/д"}</td><td>${r.area}</td><td>${r.metric}</td><td class="num"><b>${fmtEffect(r)}</b></td><td class="small">${r.note}</td>`
+});
+// Каталог инструментов
+const RATE = 510, taskName = id => DATA.tasks.find(t => t.id === id).name.split(",")[0];
+const tools = DATA.tools.map(t => ({ ...t, kzt: t.price * RATE }));
+DynTable(document.getElementById("tTable"), tools, {
+  filters: [{ el: document.getElementById("tCat"), key: "cat" }, { el: document.getElementById("tFree"), key: "free", checkbox: true }],
+  row: t => `<td><b>${t.name}</b></td><td>${t.vendor}</td><td><span class="tag">${t.cat}</span></td><td class="num">${t.price}</td><td class="num">${t.kzt.toLocaleString("ru-RU")}</td><td class="small">${t.covers.map(taskName).join("; ")}</td><td>${t.free ? "✓" : "—"}</td>`
+});
+document.getElementById("srcList").innerHTML = DATA.sources.map(s => `<li>${s.replace(/(https?:\/\/\S+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</li>`).join("");
+</script>
+</body>
+</html>
